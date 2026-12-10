@@ -52,7 +52,6 @@ spec:
         mountPath: /secrets/oracle/config
   webproxy: true
   ingresses:
-    - "https://syfopartnerinfo.intern.nav.no"
     - "https://syfopartnerinfo.prod-fss-pub.nais.io"
   observability:
     autoInstrumentation:
