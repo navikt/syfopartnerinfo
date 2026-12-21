@@ -11,7 +11,7 @@ val logback = "1.6.8"
 val logstashEncoder = "9.0"
 val micrometerRegistry = "1.18.0"
 val mockk = "1.14.13"
-val nimbusjosejwt = "10.11"
+val nimbusjosejwt = "10.11.1"
 val ojdbc8 = "19.3.0.0"
 
 plugins {
