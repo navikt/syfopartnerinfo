@@ -12,7 +12,7 @@ import no.nav.syfo.db.Database
 import no.nav.syfo.services.PartnerInformasjonService
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
-import java.net.URL
+import java.net.URI
 import java.util.concurrent.TimeUnit
 
 val log: Logger = LoggerFactory.getLogger("no.nav.syfo.syfopartnerinfo")
@@ -20,7 +20,7 @@ val log: Logger = LoggerFactory.getLogger("no.nav.syfo.syfopartnerinfo")
 fun main() {
     val environment = Environment()
 
-    val jwkProvider = JwkProviderBuilder(URL(environment.azureOpenIdConfigJwksUri))
+    val jwkProvider = JwkProviderBuilder(URI(environment.azureOpenIdConfigJwksUri).toURL())
         .cached(10, 24, TimeUnit.HOURS)
         .rateLimited(10, 1, TimeUnit.MINUTES)
         .build()
@@ -68,13 +68,12 @@ fun main() {
                     application.environment.log.error("Caught exception", exc)
                 }
             }
+            monitor.subscribe(ApplicationStopping) { application ->
+                applicationState.ready = false
+                application.environment.log.info("Application is stopping")
+            }
         }
     )
 
-    Runtime.getRuntime().addShutdownHook(
-        Thread {
-            server.stop(10, 10, TimeUnit.SECONDS)
-        }
-    )
     server.start(wait = true)
 }

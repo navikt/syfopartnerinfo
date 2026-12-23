@@ -13,6 +13,7 @@ import no.nav.syfo.application.metric.METRICS_REGISTRY
 import no.nav.syfo.util.*
 import java.time.Duration
 import java.util.*
+import java.util.concurrent.CancellationException
 
 fun Application.installCallId() {
     install(CallId) {
@@ -43,6 +44,10 @@ fun Application.installMetrics() {
 
 fun Application.installStatusPages() {
     install(StatusPages) {
+        exception<CancellationException> { call, cause ->
+            call.application.log.debug("Request cancelled, callId=${call.getCallId()}: ${cause.message}")
+            throw cause
+        }
         exception<Throwable> { call, cause ->
             val log = call.application.log
 
