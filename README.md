@@ -12,7 +12,7 @@ Application for getting out partner-id that has electronic communications
 
 #### Requirements
 
-* JDK 21
+* JDK 25
 
 ## Getting started
 #### Running locally

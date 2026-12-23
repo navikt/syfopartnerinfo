@@ -11,6 +11,7 @@ jobs:
       id-token: write
     uses: navikt/isworkflows/.github/workflows/kotlin-build-deploy.yml@master
     with:
+      java-version: '25'
       dev-cluster: dev-fss
       prod-cluster: prod-fss
       distroless: false
